@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loop Depot</title>
+<meta name="claude:search" content="Loop Depot is a 3D colour-sorting traffic puzzle game. You tap toy buses to drive them out of a packed lot into a few loading bays, and riders on a turning belt board the bus of their own colour. It has twelve levels plus endless ones, a hint, a crane lift and an extra bay, in a bright toy-town look. A bus jam or parking jam style game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8dc86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Bus lot. Use the arrow keys to choose a bus and Enter to send it."></canvas>
+<div id="bays" aria-hidden="true"></div>
+
+<header id="top">
+  <button id="menu" title="Levels"><svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg><span class="sr">Levels</span></button>
+  <div id="card">
+    <h1 id="name">Loop Depot</h1>
+    <div id="track"><i id="bar"></i></div>
+    <p id="left">0<span> riders left</span></p>
+  </div>
+  <button id="speed" title="Double speed" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span class="sr">Double speed</span></button>
+  <button id="sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 9q2.5 3 0 6M18.5 6.500q5 5.500 0 11"/></svg><span class="sr">Sound</span></button>
+</header>
+
+<p id="toast" role="status"></p>
+<p id="say" class="sr" role="status"></p>
+
+<nav id="tools" aria-label="Help">
+  <button id="hint" title="Hint (H)"><svg viewBox="0 0 24 24"><path d="M12 3a6.500 6.500 0 0 0-4 11.600V17h8v-2.400A6.500 6.500 0 0 0 12 3zM9 18.500h6V21H9z"/></svg>Hint</button>
+  <button id="lift" title="Lift any bus over the others, once per level (L)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l5 6h-3.500v5h-3V9H7zM5 16h14v4H5z"/></svg>Crane</button>
+  <button id="extra" title="Open one more bay, once per level (B)"><svg viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg>Extra bay</button>
+  <button id="restart" title="Start the level again (R)"><svg viewBox="0 0 24 24"><path d="M12 5V1.500L6.500 6.500 12 11.500V8a4.800 4.800 0 1 1-4.800 4.800H4.200A7.800 7.800 0 1 0 12 5z"/></svg>Restart</button>
+</nav>
+
+<dialog id="won" aria-labelledby="wonh"><h2 id="wonh">Depot cleared</h2><p id="wontext"></p><button id="next" class="main" autofocus>Next level</button><button id="again">Play again</button></dialog>
+<dialog id="jam" aria-labelledby="jamh"><h2 id="jamh">The bays are jammed</h2><p id="jamtext"></p><button id="rescue" class="main">Open extra bay</button><button id="retry">Try again</button></dialog>
+<dialog id="levels" aria-labelledby="levh"><h2 id="levh">Levels</h2><div id="grid"></div><button id="closelevels">Back to the depot</button></dialog>
+<p id="fail" hidden>This game needs WebGL. Turn on hardware acceleration in your browser, or try another browser.</p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

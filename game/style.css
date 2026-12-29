@@ -1,0 +1,49 @@
+:root { color-scheme: light; --ink: #1d2348; --card: #fffdf8; --blue: #2b5fe8; --edge: #1d234833; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #a8dc86; color: var(--ink); font: 500 16px/1.4 Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 0; border-radius: 16px; min-height: 48px; min-width: 48px; padding: 0 14px; cursor: pointer; box-shadow: 0 4px 0 var(--edge); touch-action: manipulation; }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed=true] { background: var(--blue); color: #fff; }
+svg { width: 22px; height: 22px; fill: currentColor; display: block; margin: auto; }
+.wave { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+[aria-pressed=false] .wave { display: none; }
+
+#top, #tools { position: fixed; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; width: min(100% - 24px, 520px); }
+#top { top: calc(10px + env(safe-area-inset-top, 0px)); align-items: stretch; }
+#top button { padding: 0; flex: none; }
+#card { flex: 1; background: var(--card); border-radius: 16px; padding: 5px 14px 6px; box-shadow: 0 4px 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 8px; }
+#name { font-size: 16px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#left { font-size: 13px; white-space: nowrap; grid-area: 1 / 2; }
+@media (max-width: 430px) { #left span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+#track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #1d23481f; overflow: hidden; }
+#bar { display: block; height: 100%; width: 0; border-radius: 4px; background: #ff6b4a; transition: width .3s; }
+#tools { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+#tools button { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; font-size: 13px; line-height: 1.2; padding: 6px 4px; }
+#tools svg { margin: 0 auto; }
+
+#bays output { position: fixed; transform: translate(-50%, -50%); min-width: 30px; padding: 0 7px; border-radius: 9px; text-align: center; font-weight: 600; font-size: 15px; line-height: 22px; pointer-events: none; box-shadow: 0 0 0 2px #fff; }
+#toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); width: max-content; max-width: min(100% - 32px, 440px); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 14px; text-align: center; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+#fail { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--card); text-align: center; }
+
+dialog { border: 0; border-radius: 26px; padding: 26px 24px 24px; width: min(100% - 32px, 380px); max-height: calc(100% - 32px); background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 8px 0 #1d234855; }
+dialog::backdrop { background: #1d234880; }
+dialog h2 { font-size: 30px; line-height: 1.1; font-weight: 600; margin-bottom: 8px; }
+dialog > button { width: 100%; margin-top: 12px; background: #e9ebf7; }
+dialog > p + button { margin-top: 20px; }
+dialog > button.main { background: var(--blue); color: #fff; }
+#levels { width: min(100% - 32px, 520px); }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 14px; padding-bottom: 6px; }
+#grid button { min-height: 72px; padding: 6px; background: #ffd46b; }
+#grid button:disabled { background: #e9ebf7; }
+#grid b { display: block; font-size: 22px; line-height: 1.1; }
+#grid span { font-size: 13px; line-height: 1.15; display: block; }
+#grid [aria-current] { background: var(--blue); color: #fff; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
